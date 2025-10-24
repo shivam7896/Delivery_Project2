@@ -33,7 +33,8 @@ const createSchema = z.object({
   deliveryFee: z.number().int().default(0),
   tax: z.number().int().default(0),
   total: z.number().int(),
-  addressSnapshot: z.any()
+  addressSnapshot: z.any(),
+  paymentIntentId: z.string().optional()
 });
 
 export async function createOrder(req: Request, res: Response) {
@@ -48,7 +49,8 @@ export async function createOrder(req: Request, res: Response) {
     deliveryFee,
     tax,
     total,
-    addressSnapshot
+    addressSnapshot,
+    paymentIntentId
   } = parsed.data;
 
   const order = await Order.create({
@@ -67,7 +69,8 @@ export async function createOrder(req: Request, res: Response) {
     deliveryFee,
     tax,
     total,
-    addressSnapshot
+    addressSnapshot,
+    paymentIntentId
   });
 
   try {
